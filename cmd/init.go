@@ -4,10 +4,13 @@ Copyright © 2026 NAME HERE <EMAIL ADDRESS>
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/wadt3rr/w-passman/internal/crypto"
+	"github.com/wadt3rr/w-passman/internal/model"
 	"github.com/wadt3rr/w-passman/internal/storage"
 	"golang.org/x/term"
 )
@@ -66,15 +69,41 @@ Asks user to write a new master-password (two times) and create a new encrypted 
 			return
 		}
 
-		file, err := os.OpenFile(vault, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		salt, err := crypto.GenerateSalt()
 		if err != nil {
-			fmt.Println("Failed creating vault file:", err)
+			fmt.Println("Failed to generate salt:", err)
 			return
 		}
-		defer file.Close()
+		key := crypto.DeriveKey(pass1str, salt)
+		vaultData, err := json.Marshal(model.VaultData{Entries: []model.Entry{}})
+		if err != nil {
+			fmt.Println("Failed to marshal vault data:", err)
+			return
+		}
+		encrypted, nonce, err := crypto.Encrypt(vaultData, key)
+		if err != nil {
+			fmt.Println("Failed to encrypt vault data:", err)
+			return
+		}
+		vaultFile := model.VaultFile{
+			Version: 1,
+			Salt:    salt,
+			Nonce:   nonce,
+			Data:    encrypted,
+		}
+		data, err := json.Marshal(vaultFile)
+		if err != nil {
+			fmt.Println("Failed to marshal vault file:", err)
+			return
+		}
+
+		err = os.WriteFile(vault, data, 0600)
+		if err != nil {
+			fmt.Println("Failed to write vault file:", err)
+			return
+		}
 
 		fmt.Println("Vault file successfully initialized at:", vault)
-
 	},
 }
 
