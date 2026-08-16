@@ -9,6 +9,7 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/wadt3rr/w-passman/internal/storage"
+	"golang.org/x/term"
 )
 
 // initCmd represents the init command
@@ -41,6 +42,27 @@ Asks user to write a new master-password (two times) and create a new encrypted 
 
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			fmt.Println("Failed to create vault dir:", err)
+			return
+		}
+
+		fmt.Print("Enter master password: ")
+		pass1, err := term.ReadPassword(int(os.Stdin.Fd()))
+		if err != nil {
+			fmt.Println("Failed to read password:", err)
+			return
+		}
+		pass1str := string(pass1)
+		fmt.Println()
+
+		fmt.Print("Confirm master password: ")
+		pass2, err := term.ReadPassword(int(os.Stdin.Fd()))
+		if err != nil {
+			fmt.Println("Failed to read password:", err)
+			return
+		}
+		fmt.Println()
+		if pass1str != string(pass2) {
+			fmt.Println("Passwords do not match")
 			return
 		}
 
