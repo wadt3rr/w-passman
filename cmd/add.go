@@ -72,7 +72,7 @@ var addCmd = &cobra.Command{
 		}
 		fmt.Println()
 
-		if string(pass) == "gen" {
+		if strings.TrimSpace(strings.ToLower(string(pass))) == "gen" {
 			fmt.Print("Enter password 8 <= length <= 64: ")
 			lengthStr, err := reader.ReadString('\n')
 			if err != nil {
