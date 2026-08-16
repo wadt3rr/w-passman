@@ -9,7 +9,7 @@ import (
 	"github.com/wadt3rr/w-passman/internal/model"
 )
 
-func Load(masterPassword string) (*model.VaultData, error) {
+func Load(masterPassword []byte) (*model.VaultData, error) {
 	path, err := VaultPath()
 	if err != nil {
 		return nil, fmt.Errorf("error getting path to vault: %v", err)
@@ -37,7 +37,7 @@ func Load(masterPassword string) (*model.VaultData, error) {
 
 }
 
-func Save(masterPassword string, vaultData *model.VaultData) error {
+func Save(masterPassword []byte, vaultData *model.VaultData) error {
 	path, err := VaultPath()
 	if err != nil {
 		return fmt.Errorf("error getting path to vault: %v", err)

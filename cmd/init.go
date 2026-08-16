@@ -54,7 +54,6 @@ Asks user to write a new master-password (two times) and create a new encrypted 
 			fmt.Println("Failed to read password:", err)
 			return
 		}
-		pass1str := string(pass1)
 		fmt.Println()
 
 		fmt.Print("Confirm master password: ")
@@ -64,7 +63,7 @@ Asks user to write a new master-password (two times) and create a new encrypted 
 			return
 		}
 		fmt.Println()
-		if pass1str != string(pass2) {
+		if string(pass1) != string(pass2) {
 			fmt.Println("Passwords do not match")
 			return
 		}
@@ -74,7 +73,7 @@ Asks user to write a new master-password (two times) and create a new encrypted 
 			fmt.Println("Failed to generate salt:", err)
 			return
 		}
-		key := crypto.DeriveKey(pass1str, salt)
+		key := crypto.DeriveKey(pass1, salt)
 		vaultData, err := json.Marshal(model.VaultData{Entries: []model.Entry{}})
 		if err != nil {
 			fmt.Println("Failed to marshal vault data:", err)

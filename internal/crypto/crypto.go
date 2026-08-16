@@ -17,8 +17,8 @@ func GenerateSalt() ([]byte, error) {
 	return salt, nil
 }
 
-func DeriveKey(password string, salt []byte) []byte {
-	key := argon2.IDKey([]byte(password), salt, 3, 64*1024, 4, 32)
+func DeriveKey(password []byte, salt []byte) []byte {
+	key := argon2.IDKey(password, salt, 3, 64*1024, 4, 32)
 	return key
 }
 
@@ -29,6 +29,20 @@ func GenerateNonce(size int) ([]byte, error) {
 		return nil, err
 	}
 	return nonce, nil
+}
+
+func GeneratePassword(length int) ([]byte, error) {
+	const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}<>?"
+	password := make([]byte, length)
+	randomBytes := make([]byte, length)
+	_, err := rand.Read(randomBytes)
+	if err != nil {
+		return nil, err
+	}
+	for i := range password {
+		password[i] = charset[int(randomBytes[i])%len(charset)]
+	}
+	return password, nil
 }
 
 func Encrypt(plaintext []byte, key []byte) ([]byte, []byte, error) {
