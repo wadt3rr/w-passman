@@ -23,13 +23,6 @@ Cobra is a CLI library for Go that empowers applications.
 This application is a tool to generate the needed files
 to quickly create a Cobra application.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		const (
-			lenNumColumn      int = 3
-			lenNameColumn     int = 12
-			lenUsernameColumn int = 12
-			lenNotesColumn    int = 30
-		)
-
 		fmt.Println("Type master password: ")
 		password, err := term.ReadPassword(int(os.Stdin.Fd()))
 		if err != nil {
