@@ -20,7 +20,8 @@ import (
 var deleteCmd = &cobra.Command{
 	Use:   "delete",
 	Short: "Delete an entry from the vault",
-	Long:  `Delete an entry from the vault by name. If multiple entries have the same name, you will be asked for username. The oldest entry (by UpdatedAt) will be deleted if still ambiguous.`,
+	Long: `Delete an entry from the vault by name. If multiple entries have the same name, 
+you will be asked for username. The oldest entry (by UpdatedAt) will be deleted if still ambiguous.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		reader := bufio.NewReader(os.Stdin)
 
