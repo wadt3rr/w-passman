@@ -16,8 +16,6 @@ import (
 	"golang.org/x/term"
 )
 
-var showPassword bool
-
 // getCmd represents the get command
 var getCmd = &cobra.Command{
 	Use:   "get",
@@ -121,5 +119,4 @@ Use -s/--show to display it on screen.`,
 
 func init() {
 	rootCmd.AddCommand(getCmd)
-	getCmd.Flags().BoolVarP(&showPassword, "show", "s", false, "Show password")
 }

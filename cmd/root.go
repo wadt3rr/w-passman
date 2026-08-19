@@ -9,6 +9,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var showPassword bool
+
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "w-passman",
@@ -37,5 +39,5 @@ func init() {
 
 	// Cobra also supports local flags, which will only run
 	// when this action is called directly.
-
+	rootCmd.PersistentFlags().BoolVarP(&showPassword, "show", "s", false, "Show password")
 }
