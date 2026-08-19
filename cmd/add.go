@@ -13,6 +13,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/spf13/cobra"
+	"github.com/wadt3rr/w-passman/internal/clipboard"
 	"github.com/wadt3rr/w-passman/internal/crypto"
 	"github.com/wadt3rr/w-passman/internal/model"
 	"github.com/wadt3rr/w-passman/internal/storage"
@@ -87,12 +88,18 @@ var addCmd = &cobra.Command{
 				return
 			}
 
-			pass, err := crypto.GeneratePassword(length)
+			pass, err = crypto.GeneratePassword(length)
 			if err != nil {
 				fmt.Printf("Error generating password: %v\n", err)
 				return
 			}
 			fmt.Printf("Generated password: %s\n", pass)
+			err = clipboard.Copy(string(pass))
+			if err != nil {
+				fmt.Printf("Error copying password: %v\n", err)
+			} else {
+				fmt.Printf("Password copied to clipboard\n")
+			}
 		}
 
 		fmt.Print("Type additional notes (not required, press Enter to skip): ")

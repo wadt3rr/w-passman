@@ -10,21 +10,20 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
+	"github.com/wadt3rr/w-passman/internal/clipboard"
 	"github.com/wadt3rr/w-passman/internal/model"
 	"github.com/wadt3rr/w-passman/internal/storage"
 	"golang.org/x/term"
 )
 
+var showPassword bool
+
 // getCmd represents the get command
 var getCmd = &cobra.Command{
 	Use:   "get",
-	Short: "A brief description of your command",
-	Long: `A longer description that spans multiple lines and likely contains examples
-and usage of using your command. For example:
-
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
+	Short: "Get an entry from the vault",
+	Long: `Get an entry by name. Password is copied to clipboard by default. 
+Use -s/--show to display it on screen.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		reader := bufio.NewReader(os.Stdin)
 
@@ -71,7 +70,7 @@ to quickly create a Cobra application.`,
 
 			answer = strings.TrimSpace(strings.ToLower(answer))
 			if answer == "y" {
-				fmt.Printf("Use: w-passman add")
+				fmt.Printf("Use: w-passman add\n")
 				return
 			} else if answer == "n" {
 				fmt.Println("Okay bye!")
@@ -88,7 +87,17 @@ to quickly create a Cobra application.`,
 		} else {
 			fmt.Printf("Your entry: %s | %s | %s\n", found.Name, found.Username, found.Notes)
 		}
+		err = clipboard.Copy(found.Password)
+		if err != nil {
+			fmt.Printf("Error copying password: %v\n", err)
+		} else {
+			fmt.Println("Password copied to clipboard")
+		}
 
+		if showPassword {
+			fmt.Printf("Password: %s\n", found.Password)
+			return
+		}
 		fmt.Printf("Do u want me to show password? (y/n): ")
 
 		answer, err := reader.ReadString('\n')
@@ -112,4 +121,5 @@ to quickly create a Cobra application.`,
 
 func init() {
 	rootCmd.AddCommand(getCmd)
+	getCmd.Flags().BoolVarP(&showPassword, "show", "s", false, "Show password")
 }
