@@ -84,7 +84,7 @@ var addCmd = &cobra.Command{
 
 			length, err := strconv.Atoi(lengthStr)
 			if err != nil || length < 8 || length > 64 {
-				fmt.Println("Password length is not valid (must be between 8 and 64))")
+				fmt.Println("Password length is not valid (must be between 8 and 64)")
 				return
 			}
 
